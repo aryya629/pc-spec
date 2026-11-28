@@ -2,6 +2,8 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
 * {
     margin: 0;
@@ -11,46 +13,56 @@
 
 body {
     background: transparent;
-    font-family: Arial, sans-serif;
     overflow: hidden;
+    font-family: Arial, sans-serif;
 }
 
 .overlay {
     display: inline-block;
-    padding: 10px;
-    color: white;
+    padding: 12px;
+    min-width: 600px;
 }
 
 .label {
-    color: #a78bfa;
-    font-size: 11px;
-    letter-spacing: 4px;
-    margin-bottom: 9px;
+    color: #8bfa92;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 10px #8bfa9255;
 }
 
 #spec {
-    font-size: 23px;
-    font-weight: bold;
+    color: #ffffff;
+    font-size: 34px;
+    font-weight: 800;
     letter-spacing: 1px;
-    text-shadow: 0 2px 8px #000;
-    min-height: 30px;
+    white-space: nowrap;
+    min-height: 45px;
+    text-shadow: 0 2px 5px #000000, 0 0 12px #000000;
 }
 
 .cursor {
-    color: #a78bfa;
-    animation: blink .7s infinite;
+    color: #8bfa92;
+    font-weight: 400;
+    animation: blink 0.7s infinite;
 }
 
 @keyframes blink {
-    50% { opacity: 0; }
+    50% {
+        opacity: 0;
+    }
 }
 </style>
 </head>
 
 <body>
+
 <div class="overlay">
     <div class="label">MY PC SPECIFICATIONS</div>
-    <div id="spec"></div>
+    <div id="spec">
+        <span class="cursor">|</span>
+    </div>
 </div>
 
 <script>
@@ -68,36 +80,39 @@ let deleting = false;
 
 const text = document.getElementById("spec");
 
-function animate() {
-    let current = specs[index];
+function typeEffect() {
+    const current = specs[index];
 
     if (!deleting) {
         char++;
+
         text.innerHTML =
             current.substring(0, char) +
             '<span class="cursor">|</span>';
 
-        if (char === current.length) {
+        if (char >= current.length) {
             deleting = true;
-            setTimeout(animate, 1800);
+            setTimeout(typeEffect, 2000);
             return;
         }
     } else {
         char--;
+
         text.innerHTML =
             current.substring(0, char) +
             '<span class="cursor">|</span>';
 
-        if (char === 0) {
+        if (char <= 0) {
             deleting = false;
             index = (index + 1) % specs.length;
         }
     }
 
-    setTimeout(animate, deleting ? 35 : 75);
+    setTimeout(typeEffect, deleting ? 35 : 65);
 }
 
-animate();
+typeEffect();
 </script>
+
 </body>
 </html>
