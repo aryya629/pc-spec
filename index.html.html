@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: transparent;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.overlay {
+    display: inline-block;
+    padding: 10px;
+    color: white;
+}
+
+.label {
+    color: #a78bfa;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 9px;
+}
+
+#spec {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px #000;
+    min-height: 30px;
+}
+
+.cursor {
+    color: #a78bfa;
+    animation: blink .7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+    <div class="label">MY PC SPECIFICATIONS</div>
+    <div id="spec"></div>
+</div>
+
+<script>
+const specs = [
+    "INTEL CORE i7-3770",
+    "NVIDIA GTX 1070 8GB",
+    "16GB DDR3 RAM",
+    "1TB HDD STORAGE",
+    "512GB NVMe SSD"
+];
+
+let index = 0;
+let char = 0;
+let deleting = false;
+
+const text = document.getElementById("spec");
+
+function animate() {
+    let current = specs[index];
+
+    if (!deleting) {
+        char++;
+        text.innerHTML =
+            current.substring(0, char) +
+            '<span class="cursor">|</span>';
+
+        if (char === current.length) {
+            deleting = true;
+            setTimeout(animate, 1800);
+            return;
+        }
+    } else {
+        char--;
+        text.innerHTML =
+            current.substring(0, char) +
+            '<span class="cursor">|</span>';
+
+        if (char === 0) {
+            deleting = false;
+            index = (index + 1) % specs.length;
+        }
+    }
+
+    setTimeout(animate, deleting ? 35 : 75);
+}
+
+animate();
+</script>
+</body>
+</html>
